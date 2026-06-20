@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>Test Delete</h1>
+  <button id="delBtn">Delete Event e3</button>
+  <div id="output"></div>
+  <script>
+    document.getElementById('delBtn').onclick = async () => {
+      try {
+        const res = await fetch('http://localhost:5000/api/events/e3', { method: 'DELETE' });
+        const text = await res.text();
+        document.getElementById('output').innerText = res.status + ' ' + text;
+      } catch (err) {
+        document.getElementById('output').innerText = 'ERROR: ' + err.message;
+      }
+    };
+  </script>
+</body>
+</html>
